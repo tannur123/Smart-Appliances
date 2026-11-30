@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Appliances</title>
+<style>
+:root{--bg:#F0F4F1;--card:#fff;--hover:#F7FAF8;--bd:#D5DED8;--pri:#0F766E;--onpri:#fff;--acc:#B45309;--danger:#B91C1C;--tx:#16261F;--mut:#5C6F66;--trk:#E1E8E3;--hd:rgba(240,244,241,.9);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0D1512;--card:#15211C;--hover:#1B2A24;--bd:#27382F;--pri:#4FD1B5;--onpri:#06231D;--acc:#F5B14C;--danger:#FF7A7A;--tx:#E6F0EA;--mut:#8DA398;--trk:#22332B;--hd:rgba(13,21,18,.9)}
+:root[data-pal="blue"]{--pri:#2457D6;--acc:#B45309}
+:root[data-pal="violet"]{--pri:#7C3AED;--acc:#0F766E}
+:root[data-pal="orange"]{--pri:#C2410C;--acc:#0F766E}
+:root[data-pal="rose"]{--pri:#BE185D;--acc:#B45309}
+:root[data-theme="dark"][data-pal="blue"]{--pri:#7AA2FF;--onpri:#0A1330;--acc:#F5B14C}
+:root[data-theme="dark"][data-pal="violet"]{--pri:#B392FF;--onpri:#1A0B3B;--acc:#5EE0C8}
+:root[data-theme="dark"][data-pal="orange"]{--pri:#FF9A62;--onpri:#3A1405;--acc:#7FD6C8}
+:root[data-theme="dark"][data-pal="rose"]{--pri:#FF7FB0;--onpri:#3D0A21;--acc:#F5B14C}
+.pl{display:flex;gap:6px;align-items:center}.pl button{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd);cursor:pointer;padding:0}.pl button.active{border-color:var(--tx);box-shadow:0 0 0 2px var(--bd)}
+.pl input[type=color]{width:28px;height:28px;border:2px solid var(--bd);border-radius:50%;padding:0;background:none;cursor:pointer;overflow:hidden}
+.pl input[type=color]::-webkit-color-swatch-wrapper{padding:0}.pl input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}.pl input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+.pl .sp{width:1px;height:20px;background:var(--bd);margin:0 4px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;transition:background .3s,color .3s}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+header{position:sticky;top:0;z-index:100;backdrop-filter:blur(16px);background:var(--hd);border-bottom:1px solid var(--bd)}
+.nav{max-width:1280px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:700;letter-spacing:-.02em}
+.logo i{width:36px;height:36px;border-radius:10px;background:var(--pri);color:var(--onpri);display:grid;place-items:center;font-style:normal}
+.nl{display:flex;gap:4px}
+.nl button,.lg button,.tb{background:none;border:0;color:var(--mut);padding:8px 14px;border-radius:9px;cursor:pointer;font-weight:500;font-size:.9rem}
+.nl button:hover,.lg button:hover,.tb:hover{background:var(--card);color:var(--tx)}
+.nl button.active{background:var(--card);color:var(--tx);box-shadow:inset 0 -2px 0 var(--pri)}
+.tools{display:flex;gap:8px;align-items:center}
+.lg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:2px}
+.lg button{padding:5px 10px;font-size:.8rem;font-weight:600}
+.lg button.active{background:var(--pri);color:var(--onpri)}
+.tb{background:var(--card);border:1px solid var(--bd);font-size:1.05rem;padding:6px 11px}
+.wrap{max-width:1280px;margin:0 auto;padding:30px 24px 80px}
+.page{display:none}.page.active{display:block}
+h1{font-size:clamp(1.6rem,3.4vw,2.1rem);letter-spacing:-.03em;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:26px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:30px}
+.sc{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--pri);border-radius:14px;padding:18px 20px}
+.sl{font-size:.85rem;color:var(--mut);margin-bottom:6px}
+.sv{font-size:1.8rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sv small{font-size:.9rem;color:var(--mut);font-weight:500}
+.sh{display:flex;align-items:center;justify-content:space-between;margin:30px 0 16px;flex-wrap:wrap;gap:12px}
+.sh h2{font-size:1.1rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--card);border:1px solid var(--bd);color:var(--mut);padding:6px 14px;border-radius:100px;font-size:.85rem;cursor:pointer;font-weight:500}
+.chip:hover{border-color:var(--pri);color:var(--tx)}
+.chip.active{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.dev{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;transition:border-color .2s,background .2s}
+.dev:hover{border-color:var(--pri);background:var(--hover)}
+.dt{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.di{width:50px;height:50px;border-radius:13px;background:var(--trk);display:grid;place-items:center;font-size:1.5rem;filter:grayscale(1);opacity:.7;transition:.25s}
+.dev.on .di{filter:none;opacity:1;box-shadow:0 0 0 2px var(--pri)}
+.tg{width:50px;height:28px;border-radius:100px;background:var(--trk);border:1px solid var(--bd);cursor:pointer;position:relative;flex-shrink:0;transition:background .25s}
+.tg::after{content:'';position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .25s}
+.tg.on{background:var(--pri);border-color:var(--pri)}.tg.on::after{transform:translateX(22px)}
+.dn{font-weight:600;font-size:1.02rem}
+.dr{font-size:.84rem;color:var(--mut);margin:2px 0 14px}
+.ct{padding-top:14px;border-top:1px solid var(--bd);display:flex;flex-direction:column;gap:14px}
+.ct.off{opacity:.38;pointer-events:none}
+.cr{display:flex;flex-direction:column;gap:8px}
+.cl{display:flex;justify-content:space-between;font-size:.82rem;color:var(--mut);font-weight:500}
+.cl b{color:var(--tx);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--pri);cursor:pointer}
+.seg{display:flex;background:var(--trk);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;background:none;border:0;color:var(--mut);font-size:.78rem;font-weight:600;padding:7px 4px;border-radius:7px;cursor:pointer}
+.seg button.active{background:var(--pri);color:var(--onpri)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.swc{width:28px;height:28px;border-radius:50%;border:2px solid var(--bd);cursor:pointer}
+.swc.active{border-color:var(--tx);box-shadow:0 0 0 3px var(--bd)}
+.tm{display:flex;align-items:center;justify-content:space-between;background:var(--trk);border-radius:10px;padding:10px 14px;gap:8px}
+.tm small{color:var(--mut);font-size:.75rem;display:block}.tm strong{font-size:1.05rem;color:var(--pri);font-variant-numeric:tabular-nums}
+.mb{background:var(--card);border:1px solid var(--bd);color:var(--mut);padding:5px 10px;border-radius:8px;font-size:.75rem;cursor:pointer;font-weight:600}
+.mb:hover{border-color:var(--pri);color:var(--tx)}.mb.d:hover{border-color:var(--danger);color:var(--danger)}
+.dm{display:flex;justify-content:space-between;padding-top:12px;margin-top:14px;border-top:1px solid var(--bd);font-size:.8rem;color:var(--mut)}
+.dev.on .st{color:var(--pri);font-weight:600}.dev.on .pw{color:var(--acc);font-weight:600}
+.box{margin-top:36px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:22px}
+.bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.bh h3{font-size:1rem}
+.btn{background:var(--pri);color:var(--onpri);border:0;padding:9px 18px;border-radius:10px;font-weight:600;cursor:pointer}
+.btn.g{background:transparent;border:1px solid var(--bd);color:var(--mut)}
+.log{font:.82rem Consolas,Monaco,monospace;max-height:200px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.ll{padding:7px 12px;background:var(--trk);border-radius:8px;border-left:3px solid var(--pri);color:var(--mut)}.ll b{color:var(--pri);margin-right:10px;font-weight:600}
+.rules{display:flex;flex-direction:column;gap:12px}
+.rule{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:16px}
+.ri{width:44px;height:44px;border-radius:12px;background:var(--trk);display:grid;place-items:center;font-size:1.3rem;flex-shrink:0}
+.rb{flex:1}.rt{font-weight:600}.rd{font-size:.85rem;color:var(--mut)}
+.eb{display:flex;align-items:center;gap:14px;margin-bottom:14px}.eb span:nth-child(2){width:170px;font-size:.86rem;color:var(--mut)}
+.et{flex:1;height:9px;background:var(--trk);border-radius:5px;overflow:hidden}.et div{height:100%;background:var(--pri);border-radius:5px;transition:width .5s}
+.ev{width:80px;text-align:right;font-size:.82rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.toasts{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:20px;display:flex;flex-direction:column;gap:8px;z-index:1000}
+.toast{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--pri);padding:12px 16px;border-radius:10px;font-size:.86rem;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:300px}
+@media(max-width:760px){.nl{order:3;width:100%;overflow-x:auto}.nav{padding:12px 16px}.wrap{padding:22px 16px 60px}.grid{grid-template-columns:1fr}.eb span:nth-child(2){width:100px}.rule{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;z-index:500;padding:16px}.mo.show{display:grid}
+.md{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:22px;width:min(440px,100%);max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.md input,.md select,.rs{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;width:100%}
+.md label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--mut)}
+.fd{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:none;width:100%;text-align:left;cursor:pointer}.fd:hover{border-color:var(--pri)}
+.spin{width:34px;height:34px;border:4px solid var(--trk);border-top-color:var(--pri);border-radius:50%;animation:sp 1s linear infinite;margin:10px auto}@keyframes sp{to{transform:rotate(360deg)}}
+.rbw{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:16px}@media(max-width:760px){.rbw{grid-template-columns:1fr}}
+#rmap{width:100%;display:block;background:var(--card);border:1px solid var(--bd);border-radius:14px;cursor:crosshair;touch-action:manipulation}
+.rt2{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:var(--trk);border-radius:8px;font-size:.85rem}
+.rt2 button{background:none;border:0;cursor:pointer;color:var(--danger)}.err{color:var(--danger);font-size:.85rem}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<div class="logo"><i>⚡</i>Smart Appliances</div>
+<nav class="nl" id="nav"><button class="active" data-page="dash" data-i="nDash"></button><button data-page="auto" data-i="nAuto"></button><button data-page="en" data-i="nEn"></button><button data-page="rb" data-i="nRb"></button></nav>
+<div class="tools"><div class="lg" id="lg" role="group" aria-label="Language"><button data-l="0">ҚАЗ</button><button data-l="1">РУС</button><button data-l="2">ENG</button></div><div class="pl" id="pl" role="group" aria-label="Color"><button data-p="teal" style="background:#0F766E" aria-label="Teal"></button><button data-p="blue" style="background:#2457D6" aria-label="Blue"></button><button data-p="violet" style="background:#7C3AED" aria-label="Violet"></button><button data-p="orange" style="background:#C2410C" aria-label="Orange"></button><button data-p="rose" style="background:#BE185D" aria-label="Rose"></button><span class="sp"></span><input type="color" id="pc1" value="#7c3aed"><input type="color" id="pc2" value="#0f766e"></div><button class="tb" id="th"></button></div>
+</div></header>
+<div class="wrap">
+<section class="page active" id="dash">
+<h1 data-i="h1"></h1><p class="sub" data-i="sub"></p>
+<div class="stats">
+<div class="sc"><div class="sl" data-i="sOn"></div><div class="sv" id="sOn"></div></div>
+<div class="sc"><div class="sl" data-i="sPw"></div><div class="sv" id="sPw"></div></div>
+<div class="sc"><div class="sl" data-i="sDay"></div><div class="sv" id="sDay"></div></div>
+<div class="sc"><div class="sl" data-i="sTm"></div><div class="sv" id="sTm"></div></div></div>
+<div class="sh"><h2 data-i="devs"></h2><button class="btn" id="add" data-i="addDev"></button><div class="chips" id="fl">
+<button class="chip active" data-f="all" data-i="all"></button><button class="chip" data-f="living" data-i="living"></button><button class="chip" data-f="kitchen" data-i="kitchen"></button><button class="chip" data-f="bedroom" data-i="bedroom"></button><button class="chip" data-f="bath" data-i="bath"></button></div></div>
+<div class="grid" id="grid"></div>
+<div class="box"><div class="bh"><h3 data-i="log"></h3><button class="btn g" id="clr" data-i="clr"></button></div><div class="log" id="logb"></div></div>
+</section>
+<section class="page" id="auto"><h1 data-i="rH"></h1><p class="sub" data-i="rS"></p><div class="rules" id="rules"></div></section>
+<section class="page" id="rb"><h1 data-i="rbH"></h1><p class="sub" data-i="rbS"></p>
+<div class="rbw"><div><svg id="rmap" viewBox="0 0 600 420"></svg></div>
+<div style="display:flex;flex-direction:column;gap:12px"><select id="rsel" class="rs"></select><div id="rst"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="rgo" data-i="go"></button><button class="btn g" id="rsp" data-i="stop"></button><button class="btn g" id="rhm" data-i="rHome"></button><button class="btn g" id="rcl" data-i="clr"></button></div>
+<h3 data-i="rpick" style="font-size:.95rem"></h3><div class="chips" id="rch"></div>
+<h3 data-i="rplan" style="font-size:.95rem"></h3><div id="rlist" style="display:flex;flex-direction:column;gap:6px"></div></div></div></section>
+<section class="page" id="en"><h1 data-i="eH"></h1><p class="sub" data-i="eS"></p>
+<div class="stats"><div class="sc"><div class="sl" data-i="eNow"></div><div class="sv" id="eNow"></div></div><div class="sc"><div class="sl" data-i="ePeak"></div><div class="sv" id="ePeak"></div></div><div class="sc"><div class="sl" data-i="eMon"></div><div class="sv" id="eMon"></div></div></div>
+<div class="box"><div class="bh"><h3 data-i="eBy"></h3></div><div id="ebars"></div></div></section>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="mo" id="mo"><div class="md" id="md"></div></div>
+<script>
+var X={
+nDash:['Басқару','Управление','Control'],nAuto:['Автоматтандыру','Автоматизация','Automation'],nEn:['Энергия','Энергия','Energy'],
+h1:['Тұрмыстық техниканы басқару','Управление бытовой техникой','Home appliance control'],
+sub:['Әр құрылғыны жеке баптаңыз: температура, жарықтық, режим, таймер','Настройте каждое устройство: температура, яркость, режим, таймер','Tune each device: temperature, brightness, mode, timer'],
+sOn:['Қосулы құрылғылар','Включено устройств','Devices on'],sPw:['Ағымдағы қуат','Текущая мощность','Current power'],sDay:['Бүгінгі тұтыну','Потребление за сегодня','Used today'],sTm:['Белсенді таймерлер','Активные таймеры','Active timers'],
+W:['Вт','Вт','W'],kwh:['кВт·сағ','кВт·ч','kWh'],act:['белсенді','активно','active'],
+all:['Барлығы','Все','All'],living:['Қонақ бөлме','Гостиная','Living room'],kitchen:['Ас үй','Кухня','Kitchen'],bedroom:['Жатын бөлме','Спальня','Bedroom'],bath:['Ванна','Ванная','Bathroom'],
+devs:['Барлық құрылғылар','Все устройства','All devices'],log:['Оқиғалар журналы','Журнал событий','Event log'],clr:['Тазалау','Очистить','Clear'],
+br:['Жарықтық','Яркость','Brightness'],col:['Түс','Цвет','Color'],tmp:['Температура','Температура','Temperature'],mode:['Режим','Режим','Mode'],
+cool:['Салқын','Холод','Cool'],heat:['Жылыту','Нагрев','Heat'],fan:['Желдету','Вентиляция','Fan'],auto:['Авто','Авто','Auto'],
+ch:['Арна','Канал','Channel'],vol:['Дыбыс','Громкость','Volume'],tm:['Уақыт','Время','Time'],lvl:['Қуат деңгейі','Мощность','Power level'],
+lo:['Төмен','Низкая','Low'],mid:['Орта','Средняя','Medium'],hi:['Жоғары','Высокая','High'],rem:['Қалған уақыт','Осталось','Time left'],
+go:['▶ Бастау','▶ Старт','▶ Start'],stop:['■ Тоқтату','■ Стоп','■ Stop'],wat:['Су мөлшері','Объём воды','Water'],str:['Күші','Крепость','Strength'],
+mild:['Жеңіл','Лёгкий','Mild'],strong:['Күшті','Крепкий','Strong'],hum:['Мақсатты ылғалдылық','Целевая влажность','Target humidity'],tgt:['Мақсатты температура','Целевая температура','Target temperature'],
+prog:['Бағдарлама','Программа','Program'],quick:['Жылдам','Быстрая','Quick'],std:['Стандарт','Стандарт','Standard'],eco:['Эко','Эко','Eco'],heatT:['Қыздыру','Нагрев','Heating'],
+s:['сек','сек','s'],ml:['мл','мл','ml'],min:['мин','мин','min'],son:['Қосулы','Включено','On'],soff:['Өшірулі','Выключено','Off'],
+rH:['Автоматтандыру ережелері','Правила автоматизации','Automation rules'],rS:['Бірнеше құрылғыны бір басумен басқарыңыз','Управляйте группой устройств одним нажатием','Control several devices with one tap'],run:['Іске қосу','Запустить','Run'],
+r1t:['Таңғы режим','Утренний режим','Morning'],r1d:['Кофеқайнатқыш қосылады, түнгі шам өшеді','Включается кофеварка, ночник выключается','Coffee maker on, night light off'],
+r2t:['Түнгі режим','Ночной режим','Night mode'],r2d:['Барлық шамдар өшеді, кондиционер 22°C-қа өтеді','Весь свет гаснет, кондиционер на 22°C','All lights off, A/C set to 22°C'],
+r3t:['Үйде ешкім жоқ','Никого нет дома','Away'],r3d:['Тоңазытқыштан басқасының бәрі өшеді','Всё выключается, кроме холодильника','Everything off except the fridge'],
+r4t:['Ылғалдылық бақылау','Контроль влажности','Humidity control'],r4d:['Ылғалдандырғыш 55%-ға қосылады','Увлажнитель включается на 55%','Humidifier on at 55%'],
+eH:['Энергия мониторингі','Мониторинг энергии','Energy monitor'],eS:['Қуат тұтынуы нақты уақытта','Потребление мощности в реальном времени','Power usage in real time'],
+eNow:['Ағымдағы жүктеме','Текущая нагрузка','Current load'],ePeak:['Пик жүктеме','Пиковая нагрузка','Peak load'],eMon:['Болжамды айлық','Прогноз на месяц','Monthly estimate'],eBy:['Құрылғылар бойынша тұтыну','Потребление по устройствам','Usage by device'],
+lOn:['қосылды','включено','turned on'],lOff:['өшірілді','выключено','turned off'],lTs:['таймер басталды','таймер запущен','timer started'],lTd:['цикл аяқталды','цикл завершён','cycle finished'],lTx:['таймер тоқтатылды','таймер остановлен','timer stopped'],lRule:['ереже орындалды','правило выполнено','rule applied'],lInit:['Жүйе іске қосылды','Система запущена','System started'],
+need:['Алдымен құрылғыны қосыңыз','Сначала включите устройство','Turn the device on first'],busy:['Таймер жұмыс істеп тұр','Таймер уже работает','Timer already running'],
+thm:['Күндізгі / түнгі режим','Дневной / ночной режим','Day / night mode'],pc1:['Негізгі түсті таңдау','Выбрать основной цвет','Pick main color'],pc2:['Қосымша түсті таңдау','Выбрать дополнительный цвет','Pick accent color'],
+d1:['Ақылды шам','Умная лампа','Smart lamp'],d2:['Кондиционер','Кондиционер','Air conditioner'],d3:['Теледидар','Телевизор','TV'],d4:['Тоңазытқыш','Холодильник','Fridge'],d5:['Микротолқын','Микроволновка','Microwave'],d6:['Кофеқайнатқыш','Кофеварка','Coffee maker'],d7:['Ылғалдандырғыш','Увлажнитель','Humidifier'],d8:['Түнгі шам','Ночник','Night light'],d9:['Су жылытқыш','Водонагреватель','Water heater'],d10:['Кір жуғыш машина','Стиральная машина','Washing machine']};
+var LC=['kk','ru','en'],LI=0,TH='light',PL='violet',CU={pri:null,acc:null},cf='all',peak=0,$=function(i){return document.getElementById(i)};
+function t(k){return X[k][LI]}
+var COL=['#ffd166','#ff6b6b','#4f7cff','#2fbf8f','#c084fc','#ffffff'];
+var D=[
+{id:1,k:'d1',r:'living',ic:'💡',on:1,p:12,ty:'light',s:{br:70,col:'#ffd166'}},
+{id:2,k:'d2',r:'living',ic:'❄️',on:0,p:1400,ty:'ac',s:{tmp:22,mode:'cool'}},
+{id:3,k:'d3',r:'living',ic:'📺',on:1,p:120,ty:'tv',s:{ch:5,vol:30}},
+{id:4,k:'d4',r:'kitchen',ic:'🧊',on:1,p:150,ty:'fr',s:{tmp:4}},
+{id:5,k:'d5',r:'kitchen',ic:'🔥',on:0,p:900,ty:'mw',s:{tm:60,lvl:3,rem:0}},
+{id:6,k:'d6',r:'kitchen',ic:'☕',on:0,p:800,ty:'cf',s:{wat:200,str:'medium',rem:0}},
+{id:7,k:'d7',r:'bedroom',ic:'💨',on:0,p:45,ty:'hu',s:{hum:55}},
+{id:8,k:'d8',r:'bedroom',ic:'🕯️',on:1,p:8,ty:'light',s:{br:40,col:'#ff9f43'}},
+{id:9,k:'d9',r:'bath',ic:'🚿',on:0,p:2000,ty:'wh',s:{tgt:50,cur:20,ht:0}},
+{id:10,k:'d10',r:'bath',ic:'🫧',on:0,p:1800,ty:'wm',s:{prog:'std',tmp:40,rem:0}},
+{id:11,k:'d11',r:'living',ic:'🤖',on:1,p:40,ty:'rv',s:{bat:100,x:1,y:6,st:'dock',spd:'std'}}];
+function dv(id){return D.filter(function(d){return d.id===id})[0]}
+function pw(d){if(!d.on)return 0;var s=d.s;switch(d.ty){
+case'light':return Math.round(d.p*s.br/100);case'ac':return d.p+Math.abs(s.tmp-22)*30;case'tv':return Math.round(d.p*(.4+s.vol/200));
+case'fr':return Math.abs(s.tmp-6)<2?d.p:d.p+40;case'mw':case'cf':case'wm':return s.rem>0?d.p:0;case'wh':return d.s.ht?d.p:0;case'rv':return d.s.st==='clean'||d.s.st==='back'?({eco:25,std:40,turbo:65})[d.s.spd]:d.s.st==='charge'?15:0;default:return d.p}}
+function unit(k,d){return{br:'%',vol:'%',hum:'%',tmp:'°C',tgt:'°C',ch:'',tm:' '+t('s'),wat:' '+t('ml')}[k]||''}
+function ft(s){if(s<=0)return '—';var m=Math.floor(s/60),x=s%60;return m>0?m+':'+(x<10?'0':'')+x:x+' '+t('s')}
+function rng(d,k,a,z,st,lab){return'<div class="cr"><div class="cl"><span>'+t(lab)+'</span><b data-v="'+k+'-'+d.id+'">'+d.s[k]+unit(k,d)+'</b></div><input type="range" min="'+a+'" max="'+z+'" step="'+st+'" value="'+d.s[k]+'" data-k="'+k+'" data-id="'+d.id+'" aria-label="'+t(lab)+'"></div>'}
+function seg(d,k,o,lab){return'<div class="cr"><div class="cl"><span>'+t(lab)+'</span></div><div class="seg" data-sg="'+k+'" data-id="'+d.id+'">'+o.map(function(x){return'<button data-v="'+x[0]+'" class="'+(String(d.s[k])===String(x[0])?'active':'')+'">'+t(x[1])+'</button>'}).join('')+'</div></div>'}
+function tbox(d,lab,st){return'<div class="tm"><div><small>'+t(lab)+'</small><strong data-v="rem-'+d.id+'">'+ft(d.s.rem)+'</strong></div><div><button class="mb" data-go="'+d.id+'">'+t('go')+'</button>'+(st?' <button class="mb d" data-st="'+d.id+'">'+t('stop')+'</button>':'')+'</div></div>'}
+function ctrls(d){switch(d.ty){
+case'light':return rng(d,'br',1,100,1,'br')+'<div class="cr"><div class="cl"><span>'+t('col')+'</span></div><div class="sw">'+COL.map(function(c){return'<button class="swc'+(d.s.col===c?' active':'')+'" style="background:'+c+'" data-c="'+c+'" data-id="'+d.id+'" aria-label="'+c+'"></button>'}).join('')+'</div></div>';
+case'ac':return rng(d,'tmp',16,30,1,'tmp')+seg(d,'mode',[['cool','cool'],['heat','heat'],['fan','fan'],['auto','auto']],'mode');
+case'tv':return rng(d,'ch',1,50,1,'ch')+rng(d,'vol',0,100,1,'vol');
+case'fr':return rng(d,'tmp',2,8,1,'tmp');
+case'mw':return rng(d,'tm',10,300,10,'tm')+seg(d,'lvl',[[1,'lo'],[2,'mid'],[3,'hi']],'lvl')+tbox(d,'rem',1);
+case'cf':return rng(d,'wat',50,500,50,'wat')+seg(d,'str',[['mild','mild'],['medium','mid'],['strong','strong']],'str')+tbox(d,'rem',0);
+case'hu':return rng(d,'hum',30,80,1,'hum');
+case'wh':return rng(d,'tgt',35,65,1,'tgt')+'<div class="tm"><div><small>'+t('cur')+'</small><strong data-v="cur-'+d.id+'">'+Math.round(d.s.cur)+'°C</strong></div></div>';
+case'rv':return'<div class="cr"><div class="cl"><span>'+t('bat')+' · '+t('rs_'+d.s.st)+'</span><b data-v="bat-'+d.id+'">'+Math.round(d.s.bat)+'%</b></div><div class="et"><div data-bb style="width:'+d.s.bat+'%"></div></div></div>'+seg(d,'spd',[['eco','eco'],['std','std'],['turbo','turbo']],'suc')+'<button class="mb" data-rm="'+d.id+'">🗺 '+t('rbB')+'</button>';
+case'wm':return seg(d,'prog',[['quick','quick'],['std','std'],['eco','eco']],'prog')+rng(d,'tmp',20,60,10,'tmp')+tbox(d,'rem',1)}}
+function card(d){return'<div class="dev'+(d.on?' on':'')+'" data-id="'+d.id+'"><div class="dt"><div class="di">'+d.ic+'</div><button class="tg'+(d.on?' on':'')+'" role="switch" aria-checked="'+(d.on?'true':'false')+'" aria-label="'+nm(d)+'" data-tg="'+d.id+'"></button></div><div class="dn">'+nm(d)+'</div><div class="dr">'+t(d.r)+'</div><div class="ct'+(d.on?'':' off')+'">'+ctrls(d)+'</div><div class="dm">'+(d.cu?'<button class="mb d" data-rmv="'+d.id+'">✕ '+t('remove')+'</button>':'')+'<span class="st">'+(d.on?t('son'):t('soff'))+'</span><span class="pw">'+(pw(d)>0?pw(d)+' '+t('W'):'—')+'</span></div></div>'}
+function renderDev(){$('grid').innerHTML=D.filter(function(d){return cf==='all'||d.r===cf}).map(card).join('');stats()}
+function stats(){var n=0,tot=0,tm=0;D.forEach(function(d){if(d.on)n++;tot+=pw(d);if(d.s.rem>0)tm++});if(tot>peak)peak=tot;
+$('sOn').innerHTML=n+' <small>/ '+D.length+'</small>';$('sPw').innerHTML=tot+' <small>'+t('W')+'</small>';$('sDay').innerHTML=(tot*6/1000).toFixed(2)+' <small>'+t('kwh')+'</small>';$('sTm').innerHTML=tm+' <small>'+t('act')+'</small>';
+$('eNow').innerHTML=tot+' <small>'+t('W')+'</small>';$('ePeak').innerHTML=peak+' <small>'+t('W')+'</small>';$('eMon').innerHTML=Math.round(tot*24*30/1000)+' <small>'+t('kwh')+'</small>';bars();save()}
+function bars(){var mx=Math.max.apply(null,[1].concat(D.map(pw)));$('ebars').innerHTML=D.slice().sort(function(a,b){return pw(b)-pw(a)}).map(function(d){var p=pw(d);return'<div class="eb"><span>'+d.ic+'</span><span>'+nm(d)+'</span><div class="et"><div style="width:'+(p/mx*100)+'%"></div></div><span class="ev">'+(p>0?p+' '+t('W'):t('soff'))+'</span></div>'}).join('')}
+var RU=[{ic:'🌅',n:'r1',f:function(){dv(6).on=1;dv(8).on=0}},{ic:'🌙',n:'r2',f:function(){D.forEach(function(d){if(d.ty==='light')d.on=0});var a=dv(2);a.on=1;a.s.tmp=22}},{ic:'🚶',n:'r3',f:function(){D.forEach(function(d){d.on=d.ty==='fr'?1:0;if(d.s.rem)d.s.rem=0})}},{ic:'💧',n:'r4',f:function(){var h=dv(7);h.on=1;h.s.hum=55}}];
+function rules(){$('rules').innerHTML=RU.map(function(r,i){return'<div class="rule"><div class="ri">'+r.ic+'</div><div class="rb"><div class="rt">'+t(r.n+'t')+'</div><div class="rd">'+t(r.n+'d')+'</div></div><button class="btn" data-ru="'+i+'">'+t('run')+'</button></div>'}).join('')}
+function log(m){var l=document.createElement('div');l.className='ll';l.innerHTML='<b>'+new Date().toLocaleTimeString(LC[LI]==='kk'?'ru-RU':LC[LI],{hour:'2-digit',minute:'2-digit',second:'2-digit'})+'</b>';l.appendChild(document.createTextNode(m));$('logb').prepend(l);while($('logb').children.length>50)$('logb').lastChild.remove()}
+function toast(m){var e=document.createElement('div');e.className='toast';e.textContent=m;$('toasts').appendChild(e);setTimeout(function(){e.remove()},2400)}
+function i18n(){document.documentElement.lang=LC[LI];document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=t(e.dataset.i)});
+document.querySelectorAll('#lg button').forEach(function(b){b.classList.toggle('active',+b.dataset.l===LI)});
+$('th').textContent=TH==='dark'?'☀️':'🌙';$('th').setAttribute('aria-label',t('thm'));$('th').title=t('thm');['pc1','pc2'].forEach(function(i){$(i).title=t(i);$(i).setAttribute('aria-label',t(i))});renderDev();rules();rdraw()}
+function lum(h){var c=[1,3,5].map(function(i){var v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function applyCustom(){var r=document.documentElement.style;
+if(CU.pri){r.setProperty('--pri',CU.pri);r.setProperty('--onpri',lum(CU.pri)>.4?'#0B1210':'#fff')}else{r.removeProperty('--pri');r.removeProperty('--onpri')}
+if(CU.acc)r.setProperty('--acc',CU.acc);else r.removeProperty('--acc');
+var cs=getComputedStyle(document.documentElement);
+$('pc1').value=CU.pri||cs.getPropertyValue('--pri').trim();$('pc2').value=CU.acc||cs.getPropertyValue('--acc').trim();
+document.querySelectorAll('#pl button').forEach(function(b){b.classList.toggle('active',!CU.pri&&!CU.acc&&b.dataset.p===PL)})}
+function setPal(v,keep){PL=v;document.documentElement.dataset.pal=v;if(!keep)CU={pri:null,acc:null};applyCustom()}
+function setTheme(v){TH=v;document.documentElement.dataset.theme=v;$('th').textContent=v==='dark'?'☀️':'🌙'}
+function save(){try{localStorage.setItem('sa-plat',JSON.stringify({l:LI,th:TH,pl:PL,cu:CU,d:D.map(function(d){return{id:d.id,on:d.on,s:d.s}}),cd:D.filter(function(d){return d.cu})}))}catch(e){}}
+function load(){var s=null;try{s=JSON.parse(localStorage.getItem('sa-plat'))}catch(e){}
+if(s){LI=s.l||0;TH=s.th||TH;PL=s.pl||PL;CU=s.cu||CU;(s.cd||[]).forEach(function(c){D.push(c)});(s.d||[]).forEach(function(x){var d=dv(x.id);if(d){d.on=x.on;for(var k in x.s)d.s[k]=x.s[k];if(d.s.rem)d.s.rem=0}})}
+else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)TH='dark';
+setTheme(TH);setPal(PL,1)}
+$('grid').addEventListener('click',function(e){var g=e.target.closest('[data-tg]'),c=e.target.closest('[data-c]'),s=e.target.closest('.seg button'),go=e.target.closest('[data-go]'),st=e.target.closest('[data-st]');
+if(g){var d=dv(+g.dataset.tg);d.on=d.on?0:1;if(d.on&&d.s.rem)d.s.rem=0;renderDev();log(nm(d)+' '+(d.on?t('lOn'):t('lOff')));toast(d.ic+' '+nm(d)+': '+(d.on?t('son'):t('soff')))}
+else if(c){var d=dv(+c.dataset.id);d.s.col=c.dataset.c;renderDev()}
+else if(s){var sg=s.parentNode,d=dv(+sg.dataset.id),k=sg.dataset.sg;d.s[k]=k==='lvl'?+s.dataset.v:s.dataset.v;renderDev()}
+else if(go){var d=dv(+go.dataset.go);if(!d.on){toast(t('need'));return}if(d.s.rem>0){toast(t('busy'));return}
+d.s.rem=d.ty==='mw'?d.s.tm:d.ty==='cf'?Math.round(d.s.wat/2)+30:d.s.prog==='quick'?30:d.s.prog==='eco'?180:120;renderDev();log(nm(d)+': '+t('lTs')+' ('+ft(d.s.rem)+')')}
+else if(st){var d=dv(+st.dataset.st);if(d.s.rem>0){d.s.rem=0;renderDev();log(nm(d)+': '+t('lTx'))}}});
+$('grid').addEventListener('input',function(e){var i=e.target;if(i.type!=='range')return;var d=dv(+i.dataset.id),k=i.dataset.k;d.s[k]=+i.value;
+var v=$('grid').querySelector('[data-v="'+k+'-'+d.id+'"]');if(v)v.textContent=i.value+unit(k,d);
+var c=i.closest('.dev');c.querySelector('.pw').textContent=pw(d)>0?pw(d)+' '+t('W'):'—';stats()});
+$('fl').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;document.querySelectorAll('#fl .chip').forEach(function(x){x.classList.toggle('active',x===c)});cf=c.dataset.f;renderDev()});
+$('nav').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;document.querySelectorAll('#nav button').forEach(function(x){x.classList.toggle('active',x===b)});document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('active',p.id===b.dataset.page)})});
+$('lg').addEventListener('click',function(e){var b=e.target.closest('button');if(b){LI=+b.dataset.l;i18n();save()}});
+$('th').addEventListener('click',function(){setTheme(TH==='dark'?'light':'dark');applyCustom();save()});
+$('rules').addEventListener('click',function(e){var b=e.target.closest('[data-ru]');if(!b)return;var r=RU[+b.dataset.ru];r.f();renderDev();log(t(r.n+'t')+': '+t('lRule'));toast(r.ic+' '+t(r.n+'t'))});
+$('pc1').addEventListener('input',function(){CU.pri=this.value;applyCustom();save()});
+$('pc2').addEventListener('input',function(){CU.acc=this.value;applyCustom();save()});
+$('pl').addEventListener('click',function(e){var b=e.target.closest('button');if(b){setPal(b.dataset.p);save()}});
+$('clr').addEventListener('click',function(){$('logb').innerHTML=''});
+setInterval(function(){var ch=0,fin=0;D.forEach(function(d){if(d.s.rem>0){d.s.rem--;ch=1;
+if(d.s.rem===0){fin=1;log(nm(d)+': '+t('lTd'));toast('✅ '+nm(d));if(d.ty==='mw'||d.ty==='wm')d.on=0}
+else{var v=$('grid').querySelector('[data-v="rem-'+d.id+'"]');if(v)v.textContent=ft(d.s.rem)}}});
+if(fin)renderDev();else if(ch){D.forEach(function(d){var c=$('grid').querySelector('.dev[data-id="'+d.id+'"] .pw');if(c)c.textContent=pw(d)>0?pw(d)+' '+t('W'):'—'});stats()}},1000);
+
+Object.assign(X,{
+nRb:['Робот-шаңсорғыш','Робот-пылесос','Robot vacuum'],rbH:['Робот-шаңсорғыш маршруты','Маршрут робота-пылесоса','Robot vacuum route'],
+rbS:['Картаны басып нүктелер қойыңыз немесе бөлме таңдаңыз — робот қабырға мен жиһазды айналып өтіп, жолды өзі табады','Нажимайте на карту, ставя точки, или выберите комнату — робот сам объедет стены и мебель','Tap the map to set waypoints or pick a room — the robot finds its way around walls and furniture'],
+rbB:['Маршрут','Маршрут','Route'],d11:['Робот-шаңсорғыш','Робот-пылесос','Robot vacuum'],hall:['Дәліз','Коридор','Hallway'],
+bat:['Заряд','Заряд','Battery'],suc:['Сору күші','Мощность всасывания','Suction'],turbo:['Турбо','Турбо','Turbo'],
+rs_dock:['Базада','На базе','Docked'],rs_clean:['Тазалап жатыр','Убирает','Cleaning'],rs_back:['Базаға қайтуда','Возвращается','Returning'],rs_charge:['Зарядталуда','Заряжается','Charging'],rs_idle:['Күтуде','Ожидает','Idle'],
+rHome:['🏠 Базаға','🏠 На базу','🏠 Dock'],rpick:['Бөлмені тазалау','Уборка комнаты','Clean a room'],rplan:['Маршрут жоспары','План маршрута','Route plan'],
+rEmpty:['Маршрут бос — картаны басыңыз','Маршрут пуст — нажмите на карту','Route is empty — tap the map'],wp:['Нүкте','Точка','Point'],
+enter:['Кіру','Въезд','Entering'],lowb:['Заряд аз — базаға қайтады','Низкий заряд — возврат на базу','Battery low — returning to dock'],rdone:['Маршрут аяқталды','Маршрут завершён','Route finished'],
+nopath:['Жол табылмады','Путь не найден','No path found'],blocked:['Мұнда баруға болмайды (қабырға не жиһаз)','Сюда нельзя (стена или мебель)','Can\u2019t go there (wall or furniture)'],
+noroute:['Алдымен маршрут құрыңыз','Сначала составьте маршрут','Build a route first'],busyR:['Робот жұмыс істеп тұр','Робот занят','Robot is busy'],
+cur:['Судың қазіргі температурасы','Текущая температура воды','Water temperature now'],
+addDev:['＋ Құрылғы қосу','＋ Добавить устройство','＋ Add device'],
+p1:['Құрылғыны розеткаға қосып, жұптау режимін іске қосыңыз (индикатор жыпылықтайды). Телефонда Bluetooth пен Wi‑Fi қосулы болсын.','Включите устройство в розетку и активируйте режим сопряжения (индикатор мигает). Bluetooth и Wi‑Fi на телефоне должны быть включены.','Plug the device in and enable pairing mode (the light blinks). Keep Bluetooth and Wi‑Fi on.'],
+scan:['Іздеу','Поиск','Scan'],scanning:['Жақын маңдағы құрылғылар ізделуде…','Поиск устройств поблизости…','Searching for nearby devices…'],found:['Табылған құрылғылар','Найденные устройства','Devices found'],
+none:['Ештеңе табылмады. Жұптау режимін тексеріп, қайта іздеңіз.','Ничего не найдено. Проверьте режим сопряжения и повторите.','Nothing found. Check pairing mode and retry.'],
+wifi:['Үй Wi‑Fi құпиясөзі','Пароль домашней Wi‑Fi','Home Wi‑Fi password'],conn:['Қосылу','Подключить','Connect'],connecting:['Wi‑Fi-ға қосылуда…','Подключение к Wi‑Fi…','Connecting to Wi‑Fi…'],
+wrong:['Құпиясөз қате: кемінде 8 таңба','Неверный пароль: минимум 8 символов','Wrong password: at least 8 characters'],nameL:['Атауы','Название','Name'],roomL:['Бөлме','Комната','Room'],
+save:['Дайын','Готово','Done'],cancel:['Бас тарту','Отмена','Cancel'],remove:['Жою','Удалить','Remove'],added:['желіге қосылды','добавлено в сеть','added to network']});
+function nm(d){return d.nm||t(d.k)}
+var CAT=[];D.forEach(function(d){if(!CAT.some(function(c){return c.ty===d.ty}))CAT.push(JSON.parse(JSON.stringify(d)))});
+var PS={st:9,f:[],sel:null,err:''};
+function pmo(){var h='<h3>'+t('addDev')+'</h3>',q='<p class="sub" style="margin:0">';
+if(PS.st===0)h+=q+t('p1')+'</p><button class="btn" data-pa="scan">'+t('scan')+'</button>';
+else if(PS.st===1)h+=q+t('scanning')+'</p><div class="spin"></div>';
+else if(PS.st===2)h+=(PS.f.length?q+t('found')+'</p>'+PS.f.map(function(c,i){return'<button class="fd" data-pa="pick" data-i2="'+i+'"><span style="font-size:1.5rem">'+c.ic+'</span><span style="flex:1"><b>'+c.n+'</b><br><small>'+c.mac+'</small></span><span>'+c.sig+'</span></button>'}).join(''):'<p class="err">'+t('none')+'</p>')+'<button class="btn g" data-pa="scan">'+t('scan')+'</button>';
+else if(PS.st===3)h+='<p><b>'+PS.sel.n+'</b></p><input id="pw" type="password" autocomplete="off" placeholder="'+t('wifi')+'"><div class="err">'+PS.err+'</div><button class="btn" data-pa="conn">'+t('conn')+'</button>';
+else if(PS.st===4)h+=q+t('connecting')+'</p><div class="spin"></div>';
+else h+='<label>'+t('nameL')+'<input id="pn" maxlength="30" value="'+PS.sel.n+'"></label><label>'+t('roomL')+'<select id="pr">'+['living','kitchen','bedroom','bath'].map(function(r){return'<option value="'+r+'">'+t(r)+'</option>'}).join('')+'</select></label><button class="btn" data-pa="fin">'+t('save')+'</button>';
+$('md').innerHTML=h+'<button class="btn g" data-pa="x">'+t('cancel')+'</button>'}
+function hx(){return('0'+Math.floor(Math.random()*256).toString(16)).slice(-2).toUpperCase()}
+$('add').addEventListener('click',function(){PS={st:0,f:[],sel:null,err:''};pmo();$('mo').classList.add('show')});
+$('mo').addEventListener('click',function(e){if(e.target===this){PS.st=9;this.classList.remove('show')}});
+$('md').addEventListener('click',function(e){var b=e.target.closest('[data-pa]');if(!b)return;var a=b.dataset.pa;
+if(a==='x'){PS.st=9;$('mo').classList.remove('show')}
+else if(a==='scan'){PS.st=1;pmo();setTimeout(function(){if(PS.st!==1)return;var f=[];if(Math.random()>.15)CAT.slice().sort(function(){return Math.random()-.5}).slice(0,3).forEach(function(c){f.push({ci:CAT.indexOf(c),ic:c.ic,n:t(c.k)+' '+hx()+hx(),mac:[hx(),hx(),hx(),hx(),hx(),hx()].join(':'),sig:['▂','▂▄','▂▄▆','▂▄▆█'][Math.floor(Math.random()*4)]})});PS.f=f;PS.st=2;pmo()},2500)}
+else if(a==='pick'){PS.sel=PS.f[+b.dataset.i2];PS.st=3;PS.err='';pmo()}
+else if(a==='conn'){if($('pw').value.length<8){PS.err=t('wrong');pmo();return}PS.st=4;pmo();setTimeout(function(){if(PS.st===4){PS.st=5;pmo()}},2200)}
+else if(a==='fin'){var c=JSON.parse(JSON.stringify(CAT[PS.sel.ci])),n=($('pn').value||PS.sel.n).replace(/[<>&"']/g,'').slice(0,30);
+c.id=Math.max.apply(null,D.map(function(d){return d.id}))+1;c.cu=1;c.nm=n;c.r=$('pr').value;c.on=1;D.push(c);PS.st=9;$('mo').classList.remove('show');renderDev();rdraw();log(n+' '+t('added'));toast(c.ic+' '+n)}});
+$('grid').addEventListener('click',function(e){var b=e.target.closest('[data-rm]'),r=e.target.closest('[data-rmv]');
+if(b){RS=+b.dataset.rm;document.querySelector('#nav [data-page="rb"]').click();rdraw()}
+if(r){D=D.filter(function(d){return d.id!==+r.dataset.rmv});delete RB[+r.dataset.rmv];renderDev();rdraw()}});
+var MAP=['####################','#LxxxLLLL#KKKKKKKKK#','#LLLLLLLL#KKKKxxKKK#','#LLLLLLLL.KKKKKKKKK#','#LLLLxxLL#KKKKKKKKK#','#LLLLLLLL#KKKKKKKKK#','#DLLLLLLL####.######','#'+Array(19).join('H')+'#','####.#########.#####','#BBBBBBBB#TTTTTTTTT#','#BxxBBBBB#TTTTTTTxx#','#BxxBBBBB#TTTTTTTxx#','#BBBBBBBB#TTTTTTTTT#','####################'],RS=0,RB={};
+function free(x,y){var c=MAP[y]&&MAP[y][x];return !!c&&c!=='#'&&c!=='x'}
+function rk(c){return{L:'living',D:'living',K:'kitchen',B:'bedroom',T:'bath',H:'hall'}[c]}
+function rg(i){return RB[i]||(RB[i]={route:[],path:[],pi:0,cl:{},last:''})}
+function bfs(a,b){var q=[a],pr={},k=function(p){return p[0]+','+p[1]};pr[k(a)]=null;
+while(q.length){var c=q.shift();if(c[0]===b[0]&&c[1]===b[1]){var r=[],n=c;while(k(n)!==k(a)){r.unshift(n);n=pr[k(n)]}return r}
+[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(m){var n=[c[0]+m[0],c[1]+m[1]];if(free(n[0],n[1])&&!(k(n) in pr)){pr[k(n)]=c;q.push(n)}})}return null}
+function plan(d){var r=rg(d.id),pos=[d.s.x,d.s.y],out=[],ok=1;
+function go(b){if(pos[0]===b[0]&&pos[1]===b[1])return;var s=bfs(pos,b);if(!s){ok=0;return}out=out.concat(s);pos=b}
+r.route.forEach(function(w){if(w.t==='p')go([w.x,w.y]);else for(var y=0;y<14;y++){var row=[];for(var x=0;x<20;x++)if(free(x,y)&&rk(MAP[y][x])===w.r)row.push([x,y]);if(y%2)row.reverse();row.forEach(go)}});
+go([1,6]);return ok?out:null}
+function rstart(d){var r=rg(d.id);if(!d.on){toast(t('need'));return}if(d.s.st==='clean'||d.s.st==='back'){toast(t('busyR'));return}if(!r.route.length){toast(t('noroute'));return}
+var p=plan(d);if(!p){toast(t('nopath'));return}r.path=p;r.pi=0;r.cl={};r.last=rk(MAP[d.s.y][d.s.x]);d.s.st='clean';log(nm(d)+': '+t('lTs'));renderDev();rdraw()}
+function rfill(){var b=D.filter(function(d){return d.ty==='rv'});if(!b.some(function(d){return d.id===RS}))RS=b.length?b[0].id:0;$('rsel').innerHTML=b.map(function(d){return'<option value="'+d.id+'"'+(d.id===RS?' selected':'')+'>'+nm(d)+'</option>'}).join('')}
+function rdraw(){rfill();var d=dv(RS),h='',C=30,r=d?rg(d.id):null;
+for(var y=0;y<14;y++)for(var x=0;x<20;x++){var c=MAP[y][x];h+='<rect x="'+x*C+'" y="'+y*C+'" width="30" height="30" fill="'+(c==='#'?'var(--tx)':c==='x'?'var(--bd)':'var(--trk)')+'"'+(c==='#'?' opacity=".8"':' stroke="var(--bg)"')+'/>'}
+if(r)for(var k in r.cl){var p=k.split(',');h+='<rect x="'+p[0]*C+'" y="'+p[1]*C+'" width="30" height="30" fill="var(--pri)" opacity=".35"/>'}
+[['living',190,170],['kitchen',435,170],['hall',300,232],['bedroom',190,286],['bath',390,286]].forEach(function(l){h+='<text x="'+l[1]+'" y="'+l[2]+'" font-size="12" text-anchor="middle" fill="var(--mut)">'+t(l[0])+'</text>'});
+h+='<text x="45" y="200" font-size="14" text-anchor="middle">⚡</text>';
+if(d){if(r.pi<r.path.length&&(d.s.st==='clean'||d.s.st==='back'))h+='<polyline fill="none" stroke="var(--pri)" stroke-width="3" stroke-dasharray="5 5" opacity=".6" points="'+r.path.slice(r.pi).map(function(c){return c[0]*C+15+','+(c[1]*C+15)}).join(' ')+'"/>';
+r.route.forEach(function(w,i){if(w.t==='p')h+='<circle cx="'+(w.x*C+15)+'" cy="'+(w.y*C+15)+'" r="10" fill="var(--acc)"/><text x="'+(w.x*C+15)+'" y="'+(w.y*C+15)+'" font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#fff">'+(i+1)+'</text>'});
+h+='<circle cx="'+(d.s.x*C+15)+'" cy="'+(d.s.y*C+15)+'" r="12" fill="var(--pri)" stroke="#fff" stroke-width="2"/><text x="'+(d.s.x*C+15)+'" y="'+(d.s.y*C+15)+'" font-size="14" text-anchor="middle" dominant-baseline="central">🤖</text>'}
+$('rmap').innerHTML=h;
+$('rst').innerHTML=d?'<div class="cl"><span>'+t('rs_'+d.s.st)+'</span><b>'+Math.round(d.s.bat)+'%</b></div><div class="et"><div style="width:'+d.s.bat+'%"></div></div>':'';
+$('rch').innerHTML=['living','kitchen','bedroom','bath','hall'].map(function(k){return'<button class="chip" data-rc="'+k+'">🧹 '+t(k)+'</button>'}).join('');
+$('rlist').innerHTML=r&&r.route.length?r.route.map(function(w,i){return'<div class="rt2"><span>'+(i+1)+'. '+(w.t==='p'?'📍 '+t('wp')+' ('+w.x+','+w.y+')':'🧹 '+t(w.r))+'</span><button data-rr="'+i+'" aria-label="'+t('remove')+'">✕</button></div>'}).join(''):'<div class="sub" style="margin:0">'+t('rEmpty')+'</div>'}
+$('rmap').addEventListener('click',function(e){var d=dv(RS);if(!d)return;var b=this.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*20),y=Math.floor((e.clientY-b.top)/b.height*14);if(!free(x,y)){toast(t('blocked'));return}rg(d.id).route.push({t:'p',x:x,y:y});rdraw()});
+$('rsel').addEventListener('change',function(){RS=+this.value;rdraw()});
+$('rch').addEventListener('click',function(e){var b=e.target.closest('[data-rc]'),d=dv(RS);if(b&&d){rg(d.id).route.push({t:'r',r:b.dataset.rc});rdraw()}});
+$('rlist').addEventListener('click',function(e){var b=e.target.closest('[data-rr]'),d=dv(RS);if(b&&d){rg(d.id).route.splice(+b.dataset.rr,1);rdraw()}});
+$('rgo').onclick=function(){var d=dv(RS);if(d)rstart(d)};
+$('rsp').onclick=function(){var d=dv(RS);if(d&&(d.s.st==='clean'||d.s.st==='back')){d.s.st='idle';log(nm(d)+': '+t('lTx'));renderDev();rdraw()}};
+$('rhm').onclick=function(){var d=dv(RS);if(!d||!d.on)return;if(d.s.x===1&&d.s.y===6)d.s.st='charge';else{var p=bfs([d.s.x,d.s.y],[1,6]),r=rg(d.id);if(p){r.path=p;r.pi=0;d.s.st='back'}}renderDev();rdraw()};
+$('rcl').onclick=function(){var d=dv(RS);if(d){var r=rg(d.id);r.route=[];r.cl={};rdraw()}};
+var tk=0;setInterval(function(){tk++;var ch=0;D.forEach(function(d){if(d.ty!=='rv')return;var s=d.s,r=rg(d.id);
+if(!d.on){if(s.st==='clean'||s.st==='back'){s.st='idle';ch=1}return}
+if(s.st==='clean'||s.st==='back'){
+if(s.st==='clean'&&s.bat<=15){r.path=bfs([s.x,s.y],[1,6])||[];r.pi=0;s.st='back';log(nm(d)+': '+t('lowb'));ch=1}
+else if(r.pi<r.path.length){var c=r.path[r.pi++];s.x=c[0];s.y=c[1];s.bat=Math.max(0,s.bat-({eco:.15,std:.25,turbo:.4})[s.spd]);if(s.st==='clean')r.cl[c[0]+','+c[1]]=1;var rm=rk(MAP[c[1]][c[0]]);if(rm&&rm!==r.last){r.last=rm;log(nm(d)+' · '+t('enter')+': '+t(rm))}}
+else{var was=s.st;s.st=s.bat<100?'charge':'dock';if(was==='clean'){log(nm(d)+': '+t('rdone'));toast('✅ '+nm(d))}ch=1}}
+else if(s.st==='charge'){s.bat=Math.min(100,s.bat+1.5);if(s.bat>=100){s.st='dock';ch=1}}});
+if(ch)renderDev();else if(tk%5===0){D.forEach(function(d){if(d.ty==='rv'){var b=$('grid').querySelector('[data-v="bat-'+d.id+'"]');if(b){b.textContent=Math.round(d.s.bat)+'%';b.closest('.cr').querySelector('[data-bb]').style.width=d.s.bat+'%'}}});stats()}
+rdraw()},200);
+setInterval(function(){var h=0;D.forEach(function(d){if(d.ty!=='wh')return;var s=d.s,o=s.ht;
+if(d.on){if(s.cur<=s.tgt-2)s.ht=1;if(s.cur>=s.tgt)s.ht=0}else s.ht=0;
+if(s.ht)s.cur=Math.min(s.tgt,s.cur+.5);else s.cur=Math.max(20,s.cur-.02);
+var v=$('grid').querySelector('[data-v="cur-'+d.id+'"]');if(v)v.textContent=Math.round(s.cur)+'°C';if(o!==s.ht)h=1});if(h)renderDev()},1000);
+load();D.forEach(function(d){if(d.ty==='rv'&&(d.s.st==='clean'||d.s.st==='back'))d.s.st='idle'});i18n();log(t('lInit'));
+</script>
+</body>
+</html>
